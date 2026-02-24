@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | LegalAI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+<!-- Navigation Bar -->
+<nav class="bg-white shadow-md p-4 flex justify-between max-w-7xl mx-auto">
+  <a href="index.html" class="font-bold text-blue-900 text-xl">LegalAI</a>
+  <div class="space-x-6 text-sm font-medium">
+    <a href="index.html">Home</a>
+    <a href="legislation.html">Legislation</a>
+    <a href="cases.html">Case Law</a>
+    <a href="ai-search.html">AI Research</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="login.html" class="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-800">Login</a>
+  </div>
+</nav>
+
+<section class="max-w-5xl mx-auto p-8">
+<h1 class="text-2xl font-bold mb-6">Your Bookmarks</h1>
+<div id="bookmarkList" class="space-y-4"></div>
+</section>
+
+<script>
+const container=document.getElementById("bookmarkList");
+const user=localStorage.getItem("currentUser");
+let bookmarks=(JSON.parse(localStorage.getItem("bookmarks")||"{}")[user])||[];
+
+function render(){
+  container.innerHTML="";
+  if(bookmarks.length===0){container.innerHTML="<p class='text-gray-500'>No bookmarks yet.</p>"; return;}
+  bookmarks.forEach((item,index)=>{
+    const div=document.createElement("div");
+    div.className="bg-white p-4 rounded-xl shadow flex justify-between items-center";
+    div.innerHTML=`
+      <span>${item.title} (${item.type})</span>
+      <div class="flex gap-2">
+        <a href="${item.type==='law'?'legislation-detail.html':'case-detail.html'}?id=${item.id}" class="text-blue-900 hover:underline">View</a>
+        <button onclick="removeBookmark(${index})" class="text-red-600 text-sm">Remove</button>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function removeBookmark(index){bookmarks.splice(index,1);save();render();}
+function save(){let all=JSON.parse(localStorage.getItem("bookmarks")||"{}");all[user]=bookmarks;localStorage.setItem("bookmarks",JSON.stringify(all));}
+function exportBookmarks(){
+  let csv="Title,Type\n"+bookmarks.map(b=>`${b.title},${b.type}`).join("\n");
+  const blob=new Blob([csv],{type:"text/csv"});
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(blob);
+  link.download="bookmarks.csv";
+  link.click();
+}
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legislation Detail</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- Navigation Bar -->
+<!-- Navigation -->
+<nav class="bg-white/90 backdrop-blur-lg shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="font-bold text-blue-900 text-2xl tracking-wide">LegalAI</a>
+    <div class="hidden md:flex space-x-6 text-sm font-medium">
+      <a href="index.html" class="hover:text-blue-900 transition">Home</a>
+      <a href="legislation.html" class="hover:text-blue-900 transition">Legislation</a>
+      <a href="cases.html" class="hover:text-blue-900 transition">Case Law</a>
+      <a href="ai-search.html" class="hover:text-blue-900 transition">AI Research</a>
+      <a href="login.html" class="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">Login</a>
+    </div>
+  </div>
+</nav>
+
+<section class="max-w-3xl mx-auto p-8">
+<div id="content" class="bg-white p-8 rounded-2xl shadow"></div>
+</section>
+
+<script>
+const data=[
+{ id:1, title:"Cyber Security Act", year:"2025", category:"Technology Law"},
+{ id:2, title:"Environmental Protection Act", year:"2024", category:"Environmental Law"},
+{ id:3, title:"Criminal Procedure Amendment Act", year:"2026", category:"Criminal Law"},
+{ id:4, title:"Digital Evidence Act", year:"2026", category:"Technology Law"},
+];
+
+const params=new URLSearchParams(window.location.search);
+const id=parseInt(params.get("id"));
+
+const item=data.find(i=>i.id===id);
+const container=document.getElementById("content");
+
+if(item){
+container.innerHTML=`
+<h1 class="text-2xl font-bold mb-2">${item.title}</h1>
+<p class="text-gray-500 mb-6">${item.year} • ${item.category}</p>
+
+<p class="text-sm leading-relaxed mb-6">
+This page represents the full statutory text. 
+In production this would load from your backend database.
+</p>
+
+<a href="ai-search.html?act=${encodeURIComponent(item.title)}"
+class="bg-blue-900 text-white px-5 py-3 rounded-lg hover:bg-blue-800">
+Ask AI About This Act
+</a>
+`;
+}else{
+container.innerHTML="<p>Legislation not found.</p>";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judge Profile | LegalAI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50">
+
+<!-- Header -->
+<header class="bg-blue-900 text-white py-6">
+  <div class="max-w-6xl mx-auto px-6">
+    <nav class="text-sm text-blue-200 mb-2">
+      <a href="index.html" class="hover:underline">Home</a>
+      <span class="mx-2">/</span>
+      <a href="cases.html" class="hover:underline">Cases</a>
+      <span class="mx-2">/</span>
+      <span id="breadcrumbJudge"></span>
+    </nav>
+
+    <h1 id="judgeName" class="text-3xl font-bold"></h1>
+  </div>
+</header>
+
+<!-- Content -->
+<div class="max-w-6xl mx-auto px-6 py-12">
+
+  <!-- Profile Card -->
+  <div class="bg-white p-8 rounded-2xl shadow mb-10">
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div>
+        <h2 class="text-xl font-semibold mb-4">Judicial Statistics</h2>
+        <p>Total Cases: <strong id="totalCases"></strong></p>
+        <p>Average Citations: <strong id="avgCitations"></strong></p>
+        <p>Most Cited Case: <strong id="topCase"></strong></p>
+      </div>
+
+      <div class="md:col-span-2">
+        <h2 class="text-xl font-semibold mb-4">Citation Trend</h2>
+        <canvas id="citationChart"></canvas>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Case List -->
+  <div>
+    <h2 class="text-2xl font-bold mb-6">Cases Delivered</h2>
+    <div id="judgeCases" class="space-y-4"></div>
+  </div>
+
+</div>
+
+<script>
+
+const cases = [
+  { id:"case1", title:"Supreme Court Constitutional Ruling", judge:"Justice Banda", citations:45, year:2026 },
+  { id:"case2", title:"Criminal Appeal No. 44", judge:"Justice Banda", citations:60, year:2025 },
+  { id:"case3", title:"Commercial Banking Compliance", judge:"Justice Phiri", citations:30, year:2026 }
+];
+
+const params = new URLSearchParams(window.location.search);
+const judge = params.get("name");
+
+if (!judge) {
+  document.body.innerHTML = "<h1 class='text-center mt-20 text-2xl'>Judge not specified.</h1>";
+} else {
+
+  const params = new URLSearchParams(window.location.search);
+const judge = params.get("name") || "Justice Banda"; // fallback dummy
+
+document.getElementById("judgeName").textContent = judge || "Judge not specified";
+  document.getElementById("breadcrumbJudge").textContent = judge;
+
+  const filtered = cases.filter(c => c.judge === judge);
+
+  if (filtered.length === 0) {
+    document.getElementById("judgeCases").innerHTML =
+      "<p class='text-gray-600'>No cases found for this judge.</p>";
+  }
+
+  // Stats
+  document.getElementById("totalCases").textContent = filtered.length;
+
+  const totalCitations = filtered.reduce((a,b)=>a+b.citations,0);
+  const avg = filtered.length ? (totalCitations / filtered.length).toFixed(1) : 0;
+  document.getElementById("avgCitations").textContent = avg;
+
+  const top = filtered.sort((a,b)=>b.citations-a.citations)[0];
+  document.getElementById("topCase").textContent = top ? top.title : "N/A";
+
+  // Render Cases
+  const container = document.getElementById("judgeCases");
+
+  filtered.forEach(c=>{
+    container.innerHTML += `
+      <a href="detail.html?id=${c.id}"
+        class="block bg-white p-5 rounded-xl shadow hover:bg-gray-100 transition">
+        <div class="flex justify-between">
+          <h3 class="font-semibold text-blue-900">${c.title}</h3>
+          <span class="text-sm text-gray-500">${c.year}</span>
+        </div>
+        <p class="text-sm text-gray-600 mt-2">
+          Cited ${c.citations} times
+        </p>
+      </a>
+    `;
+  });
+
+  // Citation Trend Chart
+  const years = filtered.map(c=>c.year);
+  const citations = filtered.map(c=>c.citations);
+
+  new Chart(document.getElementById("citationChart"), {
+    type: "line",
+    data: {
+      labels: years,
+      datasets: [{
+        label: "Citations",
+        data: citations,
+        fill: false
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } }
+    }
+  });
+
+}
+
+</script>
+
+</body>
+</html>
