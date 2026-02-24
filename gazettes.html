@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LegalAI | Government Gazettes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 font-sans text-gray-900">
+
+<!-- ================= NAVIGATION ================= -->
+<nav class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a href="index.html" class="font-bold text-blue-900 text-2xl">LegalAI</a>
+    <div class="hidden md:flex space-x-6 text-sm font-medium">
+      <a href="index.html" class="hover:text-blue-900">Home</a>
+      <a href="legislation.html" class="hover:text-blue-900">Legislation</a>
+      <a href="cases.html" class="hover:text-blue-900">Case Law</a>
+      <a href="gazettes.html" class="text-blue-900 font-semibold">Gazettes</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<!-- HERO -->
+<section class="relative bg-blue-900 text-white py-20">
+  <img src="hero-gaz.jpg" alt="Government Gazettes" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-black/40"></div> <!-- Dark overlay for readability -->
+  <div class="relative max-w-7xl mx-auto px-6 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-6">Government Gazettes</h1>
+    <p class="text-lg text-blue-100 max-w-2xl mx-auto">
+      Official government notices, statutory instruments, regulations, and public announcements.
+    </p>
+  </div>
+</section>
+
+<!-- ================= MAIN CONTENT ================= -->
+<section class="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row gap-6">
+
+  <!-- ================= LEFT SIDEBAR (Filters) ================= -->
+  <aside class="w-full md:w-1/4 bg-white p-6 rounded-2xl shadow-md h-fit">
+    <h3 class="text-lg font-semibold mb-4">Filters</h3>
+
+    <div class="mb-4">
+      <label class="text-sm font-medium">Search Gazette</label>
+      <input id="searchInput" type="text"
+        class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800"
+        placeholder="Search by title or number">
+    </div>
+
+    <div class="mb-4">
+      <label class="text-sm font-medium">Category</label>
+      <select id="categoryFilter"
+        class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
+        <option value="all">All Categories</option>
+        <option value="statutory">Statutory Instrument</option>
+        <option value="notice">Public Notice</option>
+        <option value="regulation">Regulation</option>
+      </select>
+    </div>
+
+    <div class="mb-4">
+      <label class="text-sm font-medium">Date</label>
+      <input id="dateFilter" type="date"
+        class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
+    </div>
+
+    <div class="mb-4">
+      <label class="text-sm font-medium">Sort By</label>
+      <select id="sortFilter"
+        class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+
+    <button onclick="resetFilters()" 
+      class="w-full bg-gray-200 py-2 rounded hover:bg-gray-300">Reset Filters</button>
+  </aside>
+
+  <!-- ================= GAZETTE LIST ================= -->
+  <div class="flex-1 flex flex-col">
+    <p id="resultsCount" class="text-sm text-gray-500 mb-4"></p>
+
+    <div class="bg-white rounded-2xl shadow overflow-hidden">
+      <table class="min-w-full text-sm">
+        <thead class="bg-blue-900 text-white">
+          <tr>
+            <th class="px-4 py-3 text-left">Gazette Title</th>
+            <th class="px-4 py-3 text-left">Category</th>
+            <th class="px-4 py-3 text-left">Date</th>
+            <th class="px-4 py-3 text-left">Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody" class="divide-y divide-gray-200"></tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="flex justify-center mt-4 gap-2"></div>
+  </div>
+</section>
+
+<!-- ================= OVERLAY ================= -->
+<div id="overlay"
+     onclick="closePDF()"
+     class="fixed inset-0 bg-black/40 hidden z-40"></div>
+
+<!-- ================= SIDE PDF VIEWER ================= -->
+<div id="pdfViewer"
+     class="fixed top-0 right-0 h-full w-full md:w-1/2 bg-white shadow-2xl transform translate-x-full transition duration-300 z-50 flex flex-col">
+
+  <div class="flex justify-between items-center p-4 border-b bg-blue-900 text-white">
+    <h3 class="font-semibold text-sm">Gazette PDF Viewer</h3>
+    <button onclick="closePDF()" class="text-white text-lg font-bold">&times;</button>
+  </div>
+
+  <iframe id="pdfFrame" class="flex-1 w-full" src=""></iframe>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+const data = [
+  { id:1, title:"Government Gazette No. 49 of 2025", category:"notice", date:"2025-10-03", pdf:"pdf.pdf" },
+  { id:2, title:"Statutory Instrument No. 12 of 2025", category:"statutory", date:"2025-09-28", pdf:"pdf.pdf" },
+  { id:3, title:"Public Health Regulation 2025", category:"regulation", date:"2025-09-20", pdf:"pdf.pdf" },
+  { id:4, title:"Government Gazette No. 46 of 2025", category:"notice", date:"2025-09-15", pdf:"pdf.pdf" },
+  { id:5, title:"Statutory Instrument No. 10 of 2025", category:"statutory", date:"2025-09-01", pdf:"pdf.pdf" },
+  { id:6, title:"Environmental Regulation Amendment", category:"regulation", date:"2025-08-20", pdf:"pdf.pdf" },
+  { id:7, title:"Government Gazette No. 40 of 2025", category:"notice", date:"2025-08-05", pdf:"pdf.pdf" },
+  { id:8, title:"Finance Regulation 2025", category:"regulation", date:"2025-07-25", pdf:"pdf.pdf" }
+];
+
+let currentPage = 1;
+const itemsPerPage = 10;
+
+function renderTable(){
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+  const date = document.getElementById("dateFilter").value;
+  const sort = document.getElementById("sortFilter").value;
+
+  let filtered = data.filter(item =>
+    item.title.toLowerCase().includes(search) &&
+    (category==="all" || item.category===category) &&
+    (!date || item.date===date)
+  );
+
+  // Sorting
+  if(sort==="newest"){
+    filtered.sort((a,b)=> new Date(b.date)-new Date(a.date));
+  } else if(sort==="oldest"){
+    filtered.sort((a,b)=> new Date(a.date)-new Date(b.date));
+  } else {
+    filtered.sort((a,b)=> a.title.localeCompare(b.title));
+  }
+
+  document.getElementById("resultsCount").textContent = `${filtered.length} gazette(s) found`;
+
+  // Pagination
+  const totalPages = Math.ceil(filtered.length / itemsPerPage);
+  if(currentPage > totalPages) currentPage = totalPages || 1;
+  const start = (currentPage - 1) * itemsPerPage;
+  const paginated = filtered.slice(start, start + itemsPerPage);
+
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+
+  if(paginated.length === 0){
+    tbody.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-gray-500">No gazettes found.</td></tr>`;
+    document.getElementById("pagination").innerHTML = "";
+    return;
+  }
+
+  paginated.forEach(item=>{
+    tbody.innerHTML += `
+      <tr class="hover:bg-blue-50">
+        <td class="px-4 py-3 font-medium text-blue-900">${item.title}</td>
+        <td class="px-4 py-3 capitalize">${item.category}</td>
+        <td class="px-4 py-3 text-gray-500">${item.date}</td>
+        <td class="px-4 py-3 flex gap-2">
+          <button onclick="openPDF('${item.pdf}')"
+            class="bg-blue-900 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-blue-800 transition">
+            View PDF
+          </button>
+          <a href="${item.pdf}" download
+            class="bg-green-600 text-white px-3 py-1 rounded-lg text-xs font-semibold hover:bg-green-500 transition">
+            Download PDF
+          </a>
+        </td>
+      </tr>
+    `;
+  });
+
+  renderPagination(totalPages);
+}
+
+// Pagination buttons
+function renderPagination(totalPages){
+  const container = document.getElementById("pagination");
+  container.innerHTML = "";
+
+  if(totalPages <= 1) return;
+
+  const prevBtn = document.createElement("button");
+  prevBtn.textContent = "Previous";
+  prevBtn.disabled = currentPage===1;
+  prevBtn.className = `px-3 py-1 rounded ${currentPage===1?'bg-gray-300':'bg-gray-200 hover:bg-gray-300'}`;
+  prevBtn.onclick = ()=>{ if(currentPage>1){currentPage--; renderTable(); }};
+  container.appendChild(prevBtn);
+
+  for(let i=1;i<=totalPages;i++){
+    const btn = document.createElement("button");
+    btn.textContent = i;
+    btn.className = `px-3 py-1 rounded ${i===currentPage?'bg-blue-900 text-white':'bg-gray-200 hover:bg-gray-300'}`;
+    btn.onclick = ()=>{ currentPage=i; renderTable(); };
+    container.appendChild(btn);
+  }
+
+  const nextBtn = document.createElement("button");
+  nextBtn.textContent = "Next";
+  nextBtn.disabled = currentPage===totalPages;
+  nextBtn.className = `px-3 py-1 rounded ${currentPage===totalPages?'bg-gray-300':'bg-gray-200 hover:bg-gray-300'}`;
+  nextBtn.onclick = ()=>{ if(currentPage<totalPages){currentPage++; renderTable(); }};
+  container.appendChild(nextBtn);
+}
+
+// PDF Viewer
+function openPDF(pdfPath){
+  document.getElementById("pdfFrame").src = pdfPath;
+  document.getElementById("pdfViewer").classList.remove("translate-x-full");
+  document.getElementById("overlay").classList.remove("hidden");
+}
+function closePDF(){
+  document.getElementById("pdfViewer").classList.add("translate-x-full");
+  document.getElementById("overlay").classList.add("hidden");
+  document.getElementById("pdfFrame").src = "";
+}
+
+// Reset filters
+function resetFilters(){
+  document.getElementById("searchInput").value="";
+  document.getElementById("categoryFilter").value="all";
+  document.getElementById("dateFilter").value="";
+  document.getElementById("sortFilter").value="newest";
+  currentPage=1;
+  renderTable();
+}
+
+// Event listeners
+document.getElementById("searchInput").addEventListener("input",()=>{ currentPage=1; renderTable(); });
+document.getElementById("categoryFilter").addEventListener("change",()=>{ currentPage=1; renderTable(); });
+document.getElementById("dateFilter").addEventListener("change",()=>{ currentPage=1; renderTable(); });
+document.getElementById("sortFilter").addEventListener("change",()=>{ renderTable(); });
+
+// Initial render
+renderTable();
+</script>
+
+</body>
+</html>

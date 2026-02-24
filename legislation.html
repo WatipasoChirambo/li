@@ -3,19 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Legislation | LegalAI</title>
+<title>LegalAI | Legislation</title>
 <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body class="bg-gray-50 font-sans text-gray-900">
 
-<!-- Navigation -->
 <!-- Navigation -->
 <nav class="bg-white/90 backdrop-blur-lg shadow sticky top-0 z-50">
   <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
     <a href="index.html" class="font-bold text-blue-900 text-2xl tracking-wide">LegalAI</a>
     <div class="hidden md:flex space-x-6 text-sm font-medium">
       <a href="index.html" class="hover:text-blue-900 transition">Home</a>
-      <a href="legislation.html" class="hover:text-blue-900 transition">Legislation</a>
+      <a href="legislation.html" class="hover:text-blue-900 transition font-semibold">Legislation</a>
       <a href="cases.html" class="hover:text-blue-900 transition">Case Law</a>
       <a href="ai-search.html" class="hover:text-blue-900 transition">AI Research</a>
       <a href="login.html" class="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">Login</a>
@@ -23,76 +22,106 @@
   </div>
 </nav>
 
-<section class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row gap-6">
+<!-- Hero Section -->
+<section class="bg-cover bg-center text-white py-20" style="background-image:url('hero-gaz.jpg')">
+  <div class="max-w-7xl mx-auto px-6 text-center bg-black/30 py-16 rounded-lg">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4">Explore Legislation</h1>
+    <p class="text-lg md:text-xl">Search, filter, view, and download laws with ease.</p>
+  </div>
+</section>
 
-  <!-- Filters Sidebar -->
-  <aside class="w-full md:w-1/4 bg-white p-4 rounded-xl shadow-md h-fit">
-    <h3 class="text-lg font-semibold mb-4">Filters</h3>
+<!-- Filters + Table -->
+<section class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-6">
 
-    <input id="searchInput" type="text" placeholder="Search legislation..." 
-      class="w-full px-3 py-2 border rounded mb-4 focus:ring-2 focus:ring-blue-800">
+  <!-- Sidebar Filters -->
+  <aside class="md:col-span-1 bg-white p-6 rounded-2xl shadow space-y-6">
+    <h2 class="text-xl font-bold text-blue-900 mb-2">Filters</h2>
 
-    <label class="block mb-2 text-sm font-medium">Year</label>
-    <select id="yearFilter" class="w-full border p-2 rounded mb-4">
-      <option value="">All Years</option>
-      <option value="2026">2026</option>
-      <option value="2025">2025</option>
-      <option value="2024">2024</option>
-    </select>
+    <div>
+      <label class="text-sm font-semibold">Search Legislation</label>
+      <input id="searchInput" type="text" placeholder="Type keywords..." 
+        class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
+    </div>
 
-    <label class="block mb-2 text-sm font-medium">Category</label>
-    <select id="categoryFilter" class="w-full border p-2 rounded mb-4">
-      <option value="">All Categories</option>
-      <option value="Criminal Law">Criminal Law</option>
-      <option value="Environmental Law">Environmental Law</option>
-      <option value="Technology Law">Technology Law</option>
-    </select>
+    <div>
+      <label class="text-sm font-semibold">Year</label>
+      <select id="yearFilter" class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
+        <option value="">All Years</option>
+        <option value="2026">2026</option>
+        <option value="2025">2025</option>
+        <option value="2024">2024</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="text-sm font-semibold">Category</label>
+      <select id="categoryFilter" class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
+        <option value="">All Categories</option>
+        <option value="Criminal Law">Criminal Law</option>
+        <option value="Environmental Law">Environmental Law</option>
+        <option value="Technology Law">Technology Law</option>
+      </select>
+    </div>
 
     <div>
       <h4 class="text-sm font-semibold mb-2">Tags</h4>
-      <div id="tagsContainer" class="flex flex-wrap gap-2 mb-4"></div>
+      <div id="tagsContainer" class="flex flex-wrap gap-2"></div>
     </div>
 
     <button onclick="resetFilters()" class="w-full bg-gray-200 py-2 rounded hover:bg-gray-300">Reset Filters</button>
   </aside>
 
-  <!-- List View -->
-  <div class="flex-1">
-    <table class="min-w-full bg-white rounded-xl shadow overflow-hidden">
+  <!-- Legislation Table -->
+  <div class="md:col-span-3">
+    <table class="min-w-full bg-white rounded-2xl shadow overflow-hidden text-sm">
       <thead class="bg-blue-900 text-white text-left">
         <tr>
-          <th class="px-4 py-2">Title</th>
-          <th class="px-4 py-2">Year</th>
-          <th class="px-4 py-2">Category</th>
-          <th class="px-4 py-2">Tags</th>
-          <th class="px-4 py-2">Actions</th>
+          <th class="px-4 py-3">Title</th>
+          <th class="px-4 py-3">Year</th>
+          <th class="px-4 py-3">Category</th>
+          <th class="px-4 py-3">Tags</th>
+          <th class="px-4 py-3">Actions</th>
         </tr>
       </thead>
-      <tbody id="legislationList" class="divide-y divide-gray-200"></tbody>
+      <tbody id="listContainer" class="divide-y divide-gray-200"></tbody>
     </table>
-    <div id="noResults" class="hidden text-center py-10 text-gray-500">No legislation found.</div>
+
+    <!-- Pagination -->
+    <div id="pagination" class="flex justify-center mt-4 gap-2"></div>
   </div>
 
 </section>
 
 <script>
 const legislationData = [
-  {id:1,title:"Cyber Security Act",year:"2025",category:"Technology Law",tags:["cyber","security"],pdf:"pdf"},
-  {id:2,title:"Environmental Protection Act",year:"2024",category:"Environmental Law",tags:["environment","protection"],pdf:"pdf"},
-  {id:3,title:"Criminal Procedure Amendment Act",year:"2026",category:"Criminal Law",tags:["crime","procedure"],pdf:"pdf"},
+  {id:1,title:"Cyber Security Act",year:"2025",category:"Technology Law",tags:["cyber","security"],pdf:"pdf.pdf"},
+  {id:2,title:"Environmental Protection Act",year:"2024",category:"Environmental Law",tags:["environment","protection"],pdf:"pdf.pdf"},
+  {id:3,title:"Criminal Procedure Amendment Act",year:"2026",category:"Criminal Law",tags:["crime","procedure"],pdf:"pdf.pdf"},
+  {id:4,title:"Data Privacy Act",year:"2025",category:"Technology Law",tags:["privacy","data"],pdf:"pdf.pdf"},
+  {id:5,title:"Clean Air Act",year:"2024",category:"Environmental Law",tags:["air","environment"],pdf:"pdf.pdf"},
+  {id:6,title:"Cybercrime Prevention Act",year:"2026",category:"Criminal Law",tags:["cyber","crime"],pdf:"pdf.pdf"},
+  {id:7,title:"Renewable Energy Act",year:"2025",category:"Environmental Law",tags:["energy","renewable"],pdf:"pdf.pdf"},
+  {id:8,title:"Intellectual Property Act",year:"2024",category:"Technology Law",tags:["ip","patent"],pdf:"pdf.pdf"},
+  {id:9,title:"Consumer Protection Act",year:"2026",category:"Criminal Law",tags:["consumer","protection"],pdf:"pdf.pdf"},
+  {id:10,title:"Climate Change Mitigation Act",year:"2025",category:"Environmental Law",tags:["climate","environment"],pdf:"pdf.pdf"},
+  {id:11,title:"Network Security Regulation",year:"2026",category:"Technology Law",tags:["network","security"],pdf:"pdf.pdf"},
+  {id:12,title:"Wildlife Conservation Act",year:"2024",category:"Environmental Law",tags:["wildlife","protection"],pdf:"pdf.pdf"},
+  {id:13,title:"Fraud Prevention Act",year:"2025",category:"Criminal Law",tags:["fraud","crime"],pdf:"pdf.pdf"},
+  {id:14,title:"Artificial Intelligence Act",year:"2026",category:"Technology Law",tags:["ai","ethics"],pdf:"pdf.pdf"},
+  {id:15,title:"Water Resource Management Act",year:"2024",category:"Environmental Law",tags:["water","management"],pdf:"pdf.pdf"}
 ];
 
-const currentUser = localStorage.getItem("currentUser") || null;
-let bookmarks = (JSON.parse(localStorage.getItem("bookmarks")||"{}")[currentUser])||[];
-
-const listEl = document.getElementById("legislationList");
+const listContainer = document.getElementById("listContainer");
 const tagsContainer = document.getElementById("tagsContainer");
 const searchInput = document.getElementById("searchInput");
 const yearFilter = document.getElementById("yearFilter");
 const categoryFilter = document.getElementById("categoryFilter");
-const noResults = document.getElementById("noResults");
+const paginationEl = document.getElementById("pagination");
 
-// Render tags dynamically
+let currentPage = 1;
+const itemsPerPage = 10;
+
+// Render tags
 function renderTags(){
   const uniqueTags = [...new Set(legislationData.flatMap(l=>l.tags))];
   tagsContainer.innerHTML = "";
@@ -100,37 +129,13 @@ function renderTags(){
     const btn = document.createElement("button");
     btn.textContent = tag;
     btn.className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded hover:bg-blue-200";
-    btn.onclick = ()=>{searchInput.value=tag; filterData();}
+    btn.onclick = ()=>{ searchInput.value=tag; currentPage=1; renderList(); }
     tagsContainer.appendChild(btn);
   });
 }
 
-// Render table rows
-function renderList(data){
-  listEl.innerHTML="";
-  if(data.length===0){noResults.classList.remove("hidden"); return;}
-  noResults.classList.add("hidden");
-
-  data.forEach(l=>{
-    const isBookmarked = bookmarks.some(b=>b.id===l.id && b.type==="law");
-    const tr = document.createElement("tr");
-    tr.innerHTML=`
-      <td class="px-4 py-2"><a href="legislation-detail.html?id=${l.id}" class="text-blue-900 hover:underline">${l.title}</a></td>
-      <td class="px-4 py-2">${l.year}</td>
-      <td class="px-4 py-2">${l.category}</td>
-      <td class="px-4 py-2">${l.tags.map(t=>`<span class="text-xs bg-green-100 text-green-800 px-1 py-0.5 rounded">${t}</span>`).join(" ")}</td>
-      <td class="px-4 py-2">
-        <button onclick="toggleBookmark(${l.id})" class="px-2 py-1 rounded ${isBookmarked?'bg-red-600 text-white':'bg-blue-900 text-white'} hover:opacity-80">
-          ${isBookmarked?'Bookmarked':'Bookmark'}
-        </button>
-      </td>
-    `;
-    listEl.appendChild(tr);
-  });
-}
-
-// Filter legislation
-function filterData(){
+// Render legislation list with View & Download PDF
+function renderList(){
   const search = searchInput.value.toLowerCase();
   const year = yearFilter.value;
   const category = categoryFilter.value;
@@ -141,38 +146,81 @@ function filterData(){
     const matchCategory = !category || l.category===category;
     return matchSearch && matchYear && matchCategory;
   });
-  renderList(filtered);
+
+  if(filtered.length===0){
+    listContainer.innerHTML = "<tr><td colspan='5' class='text-center py-4 text-gray-500'>No legislation found.</td></tr>";
+    paginationEl.innerHTML = "";
+    return;
+  }
+
+  const totalPages = Math.ceil(filtered.length/itemsPerPage);
+  if(currentPage>totalPages) currentPage=totalPages;
+
+  const start = (currentPage-1)*itemsPerPage;
+  const paginated = filtered.slice(start, start+itemsPerPage);
+
+  listContainer.innerHTML = "";
+  paginated.forEach(l=>{
+    const tr = document.createElement("tr");
+    tr.className="hover:bg-blue-50";
+    tr.innerHTML = `
+      <td class="px-4 py-3 font-medium text-blue-900">${l.title}</td>
+      <td class="px-4 py-3">${l.year}</td>
+      <td class="px-4 py-3">${l.category}</td>
+      <td class="px-4 py-3">${l.tags.map(t=>`<span class="text-xs bg-green-100 text-green-800 px-1 py-0.5 rounded">${t}</span>`).join(" ")}</td>
+      <td class="px-4 py-3 space-x-2">
+        <a href="${l.pdf}" target="_blank" class="bg-blue-900 text-white px-3 py-1 rounded text-xs hover:bg-blue-800">View PDF</a>
+        <a href="${l.pdf}" download class="bg-gray-700 text-white px-3 py-1 rounded text-xs hover:bg-gray-600">Download PDF</a>
+      </td>
+    `;
+    listContainer.appendChild(tr);
+  });
+
+  renderPagination(totalPages);
 }
 
-// Bookmark handling
-function toggleBookmark(id){
-  const law = legislationData.find(l=>l.id===id);
-  if(!currentUser){alert("Login to bookmark"); return;}
-  const index = bookmarks.findIndex(b=>b.id===id && b.type==="law");
-  if(index>-1){bookmarks.splice(index,1);} else {bookmarks.push({id,type:"law",title:law.title});}
-  saveBookmarks();
-  filterData();
-}
+// Pagination buttons
+function renderPagination(totalPages){
+  paginationEl.innerHTML="";
+  if(totalPages<=1) return;
 
-function saveBookmarks(){
-  let all = JSON.parse(localStorage.getItem("bookmarks")||"{}");
-  all[currentUser]=bookmarks;
-  localStorage.setItem("bookmarks",JSON.stringify(all));
+  const prevBtn = document.createElement("button");
+  prevBtn.textContent="Previous";
+  prevBtn.disabled=currentPage===1;
+  prevBtn.className=`px-3 py-1 rounded ${currentPage===1?'bg-gray-300':'bg-gray-200 hover:bg-gray-300'}`;
+  prevBtn.onclick=()=>{if(currentPage>1){currentPage--; renderList();}};
+  paginationEl.appendChild(prevBtn);
+
+  for(let i=1;i<=totalPages;i++){
+    const btn=document.createElement("button");
+    btn.textContent=i;
+    btn.className=`px-3 py-1 rounded ${i===currentPage?'bg-blue-900 text-white':'bg-gray-200 hover:bg-gray-300'}`;
+    btn.onclick=()=>{currentPage=i; renderList();};
+    paginationEl.appendChild(btn);
+  }
+
+  const nextBtn = document.createElement("button");
+  nextBtn.textContent="Next";
+  nextBtn.disabled=currentPage===totalPages;
+  nextBtn.className=`px-3 py-1 rounded ${currentPage===totalPages?'bg-gray-300':'bg-gray-200 hover:bg-gray-300'}`;
+  nextBtn.onclick=()=>{if(currentPage<totalPages){currentPage++; renderList();}};
+  paginationEl.appendChild(nextBtn);
 }
 
 // Reset filters
 function resetFilters(){
-  searchInput.value=""; yearFilter.value=""; categoryFilter.value="";
-  filterData();
+  searchInput.value=""; yearFilter.value=""; categoryFilter.value=""; currentPage=1;
+  renderList();
 }
+
+// Event listeners
+searchInput.addEventListener("input",()=>{ currentPage=1; renderList(); });
+yearFilter.addEventListener("change",()=>{ currentPage=1; renderList(); });
+categoryFilter.addEventListener("change",()=>{ currentPage=1; renderList(); });
 
 // Init
 renderTags();
-filterData();
-searchInput.addEventListener("input",filterData);
-yearFilter.addEventListener("change",filterData);
-categoryFilter.addEventListener("change",filterData);
-
+renderList();
 </script>
 
 </body>
