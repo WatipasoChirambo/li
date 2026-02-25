@@ -1,17 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LegalAI | Malawi Legal Library 2026</title>
+<title>LegalAI | Modern Legal Library</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .card { background: rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; }
+  .card-body { padding: 12px; color: white; font-size: 14px; }
+</style>
 </head>
-<body class="bg-gray-50 font-sans text-gray-900">
 
-<!-- Navigation -->
-<nav class="bg-white/90 backdrop-blur-lg shadow sticky top-0 z-50">
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+<!-- ================= NAVIGATION ================= -->
+<header class="bg-white border-b sticky top-0 z-50">
   <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-    <a href="index.html" class="font-bold text-blue-900 text-2xl tracking-wide">LegalAI</a>
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-blue-900 rounded-xl"></div>
+      <span class="text-xl font-bold text-blue-900">LegalAI</span>
+    </div>
+
     <div class="hidden md:flex space-x-6 text-sm font-medium">
       <a href="index.html" class="hover:text-blue-900 transition">Home</a>
       <a href="legislation.html" class="hover:text-blue-900 transition">Legislation</a>
@@ -19,416 +29,277 @@
       <a href="ai-search.html" class="hover:text-blue-900 transition">AI Research</a>
       <a href="login.html" class="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">Login</a>
     </div>
+
+    <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">☰</button>
   </div>
-</nav>
 
-<!-- Hero Section (Fused with Recent Updates) -->
-<section class="bg-gradient-to-r from-black to-blue-700 text-white py-20">
-  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+  <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 space-y-3 text-sm">
+    <a href="#" class="block">Dashboard</a>
+    <a href="#" class="block font-semibold">Library</a>
+    <a href="#" class="block">AI Research</a>
+    <a href="#" class="block">Reports</a>
+    <button class="w-full bg-blue-900 text-white px-4 py-2 rounded-lg">Login</button>
+  </div>
+</header>
 
-    <!-- LEFT SIDE: Main Hero -->
+<!-- ================= HERO ================= -->
+<section class="relative text-white overflow-hidden h-[600px]" 
+         style="background: url('hero-3.jpg') center/cover no-repeat;">
+  <!-- Overlay gradient for contrast -->
+  <div class="absolute inset-0 bg-gradient-to-br from-black via-black to-slate-900/60 z-10"></div>
+
+  <div class="relative z-20 max-w-7xl mx-auto px-6 py-32 grid md:grid-cols-2 gap-16 items-start h-full">
+    <!-- LEFT HERO CONTENT -->
     <div>
-      <h1 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight leading-tight">
-        LegalAI – Malawi Legal Library 2026
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">
+        Modern Legal Research <br>
+        <span class="text-blue-400">Reimagined for Professionals</span>
       </h1>
-
-      <p class="text-lg md:text-xl text-blue-100 mb-8">
-        Access judgments, legislation, gazettes, and AI legal insights in one intelligent platform.
+      <p class="text-slate-200 text-lg mb-6 max-w-xl">
+        Access Malawi case law, legislation, and government gazettes in a secure AI-powered environment.
       </p>
 
-      <div class="flex flex-wrap gap-4">
-        <a href="legislation.html"
-           class="bg-white text-blue-900 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition">
-          Browse Legislation
-        </a>
-
-        <a href="cases.html"
-           class="border border-white px-6 py-3 rounded-xl font-semibold hover:bg-white hover:text-blue-900 transition">
-          View Recent Cases
-        </a>
+      <!-- SEARCH BAR -->
+      <div class="flex flex-col md:flex-row gap-4 mb-6">
+        <input type="text" placeholder="Search case law, legislation, gazettes..."
+          class="flex-1 px-4 py-3 rounded-lg text-gray-800 placeholder-gray-500 focus:outline-none">
+        <button class="bg-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-500">
+          Search
+        </button>
       </div>
+
+      <button class="bg-blue-600 px-6 py-3 rounded-xl font-semibold hover:bg-blue-500">
+        Explore Library
+      </button>
     </div>
 
-    <!-- RIGHT SIDE: Recent Updates Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <!-- RIGHT: CAROUSEL -->
+    <div class="relative">
+      <div class="text-lg font-bold mb-4">Recent Updates</div>
+      <div class="h-96 grid grid-cols-2 gap-4 overflow-hidden">
+        <!-- UP COLUMN -->
+        <div class="overflow-hidden">
+          <div id="carouselUp" class="flex flex-col gap-6">
+            <div class="card"><img src="photo.jpg" class="w-full h-40 object-cover"><div class="card-body">Judgment — 2026-02-16</div></div>
+            <div class="card"><img src="hero--3.jpg" class="w-full h-40 object-cover"><div class="card-body">Judgment — 2026-02-12</div></div>
+            <div class="card"><img src="hero-4.jpg" class="w-full h-40 object-cover"><div class="card-body">Company Act 2025</div></div>
+          </div>
+        </div>
 
-      <!-- Featured Update (Large) -->
-      <div class="relative group overflow-hidden rounded-3xl shadow-2xl sm:col-span-2 cursor-pointer">
-        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?q=80&w=1200"
-             class="w-full h-56 object-cover transition duration-500 group-hover:scale-110">
-
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent 
-                    opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-6">
-          <h3 class="text-white text-lg font-bold">
-            Supreme Court Delivers Landmark Constitutional Ruling
-          </h3>
-          <p class="text-gray-200 text-sm mt-2">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.
-          </p>
+        <!-- DOWN COLUMN -->
+        <div class="overflow-hidden">
+          <div id="carouselDown" class="flex flex-col gap-6">
+            <div class="card"><img src="hero-gaz.jpg" class="w-full h-40 object-cover"><div class="card-body">Mental Health Act</div></div>
+            <div class="card"><img src="hero--3.jpg" class="w-full h-40 object-cover"><div class="card-body">Government Gazette</div></div>
+            <div class="card"><img src="hero-2.jpg" class="w-full h-40 object-cover"><div class="card-body">Constitution Amendment</div></div>
+          </div>
         </div>
       </div>
-
-      <!-- Small Update 1 -->
-      <div class="relative group overflow-hidden rounded-3xl shadow-xl cursor-pointer">
-        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200"
-             class="w-full h-40 object-cover transition duration-500 group-hover:scale-110">
-
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent 
-                    opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-4">
-          <h3 class="text-white text-sm font-semibold">
-            New Mental Health Act Commences
-          </h3>
-          <p class="text-gray-200 text-xs mt-1">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </p>
-        </div>
-      </div>
-
-      <!-- Small Update 2 -->
-      <div class="relative group overflow-hidden rounded-3xl shadow-xl cursor-pointer">
-        <img src="hero--3.jpg"
-     class="w-full h-40 object-cover transition duration-500 group-hover:scale-110">
-
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent 
-                    opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-4">
-          <h3 class="text-white text-sm font-semibold">
-            Gazette Notice No. 49 Published
-          </h3>
-          <p class="text-gray-200 text-xs mt-1">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          </p>
-        </div>
-      </div>
-
     </div>
 
   </div>
 </section>
 
-<!-- Stats Bar -->
-<div class="bg-blue-50 border-t w-1/2 mx-auto border-b border-blue-100 overflow-x-auto whitespace-nowrap py-3 px-6">
-  <div class="flex gap-6 min-w-max justify-center">
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">20M</span>
-      <span class="text-gray-500 text-sm">Cases</span>
+<!-- ================= FEATURES ================= -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <h2 class="text-3xl font-bold text-center mb-12">Platform Features</h2>
+  <div class="grid md:grid-cols-3 gap-8">
+    <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-6 text-center">
+      <div class="text-4xl mb-4">⚖️</div>
+      <h3 class="font-semibold mb-2">Comprehensive Library</h3>
+      <p class="text-sm">Search and browse all Malawi judgments, legislation, and gazettes in one platform.</p>
     </div>
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">1.2K</span>
-      <span class="text-gray-500 text-sm">Legislation</span>
+    <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-6 text-center">
+      <div class="text-4xl mb-4">🤖</div>
+      <h3 class="font-semibold mb-2">AI Research Tools</h3>
+      <p class=" text-sm">Generate summaries, contextual search, and insights on legal documents using AI.</p>
     </div>
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">58</span>
-      <span class="text-gray-500 text-sm">Courts</span>
+    <div class="bg-white/10 backdrop-blur border border-white/20 rounded-xl p-6 text-center">
+      <div class="text-4xl mb-4">📄</div>
+      <h3 class="font-semibold mb-2">Instant Access</h3>
+      <p class=" text-sm">View or download PDFs of judgments and legislation instantly.</p>
     </div>
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">7.8M</span>
-      <span class="text-gray-500 text-sm">Judgments</span>
-    </div>
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">1.1K</span>
-      <span class="text-gray-500 text-sm">Gazettes</span>
-    </div>
-    <!-- Repeat more items up to 34 -->
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">12K</span>
-      <span class="text-gray-500 text-sm">AI Queries</span>
-    </div>
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">300</span>
-      <span class="text-gray-500 text-sm">Authors</span>
-    </div>
-    <div class="flex flex-col items-center text-center">
-      <span class="font-bold text-blue-900">5M</span>
-      <span class="text-gray-500 text-sm">Downloads</span>
-    </div>
-    <!-- ...continue until 34 items -->
   </div>
-</div>
+</section>
 
-<!-- ================= QUICK ACCESS ================= -->
-<section class="bg-white py-12 border-b">
+<!-- ================= RECENT CASES ================= -->
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <h2 class="text-3xl font-bold text-center mb-12">Recent Cases</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <img src="photo.jpg" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-semibold mb-2">Oscar Asima Taulo & Hillary Chilomba v Office of Ombudsman</h3>
+        <p class="text-gray-500 text-sm mb-2">Judgment — 2026-02-16</p>
+        <button class="bg-blue-900 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-800">View PDF</button>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <img src="hero--3.jpg" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-semibold mb-2">Major Blessings Kakhuta Banda v Chief Secretary</h3>
+        <p class="text-gray-500 text-sm mb-2">Judgment — 2026-02-12</p>
+        <button class="bg-blue-900 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-800">View PDF</button>
+      </div>
+    </div>
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+      <img src="hero-gaz.jpg" class="w-full h-48 object-cover">
+      <div class="p-4">
+        <h3 class="font-semibold mb-2">Mental Health Act, 2025</h3>
+        <p class="text-gray-500 text-sm mb-2">Legislation — 2025-09-05</p>
+        <button class="bg-blue-900 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-800">View PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LEGISLATION & GAZETTES ================= -->
+<section class="bg-gray-100 py-20">
   <div class="max-w-7xl mx-auto px-6">
-    <h2 class="text-2xl font-bold text-blue-900 mb-6 text-center">
-      Quick Access – Popular Legal Resources
-    </h2>
-
-    <div class="grid md:grid-cols-3 gap-6 text-sm">
-
-      <div class="p-5 bg-gray-50 rounded-xl border">
-        <h3 class="font-semibold text-blue-900 mb-2">Recent Supreme Court Judgments</h3>
-        <p class="text-gray-600 mb-3">
-          Access latest constitutional and appellate decisions.
-        </p>
-        <a href="cases.html" class="text-blue-900 font-semibold hover:underline">
-          View Supreme Court Cases →
-        </a>
-      </div>
-
-      <div class="p-5 bg-gray-50 rounded-xl border">
-        <h3 class="font-semibold text-blue-900 mb-2">Updated Acts of Parliament</h3>
-        <p class="text-gray-600 mb-3">
-          Browse consolidated legislation and amendments.
-        </p>
-        <a href="legislation.html" class="text-blue-900 font-semibold hover:underline">
-          Browse Legislation →
-        </a>
-      </div>
-
-      <div class="p-5 bg-gray-50 rounded-xl border">
-        <h3 class="font-semibold text-blue-900 mb-2">Government Gazettes</h3>
-        <p class="text-gray-600 mb-3">
-          Official notices, statutory instruments & regulations.
-        </p>
-        <a href="gazettes.html" class="text-blue-900 font-semibold hover:underline">
-          View Gazettes →
-        </a>
-      </div>
-
+    <h2 class="text-3xl font-bold text-center mb-12">Legislation & Gazettes</h2>
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-white p-4 rounded-xl shadow-sm text-center">Government Gazette No. 49</div>
+      <div class="bg-white p-4 rounded-xl shadow-sm text-center">Company Act, 2025</div>
+      <div class="bg-white p-4 rounded-xl shadow-sm text-center">Constitution Amendment</div>
+      <div class="bg-white p-4 rounded-xl shadow-sm text-center">Mental Health Act, 2025</div>
     </div>
   </div>
 </section>
 
-<!-- Main Content -->
-<section class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-6">
-
-  <!-- Left Filter Panel -->
-  <aside class="md:col-span-1 bg-white p-6 rounded-2xl shadow space-y-6">
-    <h2 class="text-xl font-bold text-blue-900 mb-2">Filters</h2>
-
-    <!-- Search -->
-    <div>
-      <label class="text-sm font-semibold">Search</label>
-      <input id="searchInput" type="text" placeholder="Type keywords..." 
-        class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
-    </div>
-
-    <!-- Type Filter -->
-    <div>
-      <label class="text-sm font-semibold">Type</label>
-      <select id="typeFilter" class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
-        <option value="all">All</option>
-        <option value="judgment">Judgment</option>
-        <option value="legislation">Legislation</option>
-        <option value="gazette">Gazette</option>
-      </select>
-    </div>
-
-    <!-- Date Filter -->
-    <div>
-      <label class="text-sm font-semibold">Date</label>
-      <input id="dateFilter" type="date" class="w-full mt-1 border rounded-xl px-3 py-2 focus:ring-2 focus:ring-blue-800">
-    </div>
-  </aside>
-
-  <!-- Right List Panel -->
-  <div class="md:col-span-3 space-y-8">
-
-    <ul id="listContainer" class="space-y-2">
-      <!-- Items rendered here by JS -->
-    </ul>
-
-    <!-- AI Legal Assistant -->
-    <section class="bg-white/70 backdrop-blur-md py-6 px-6 rounded-3xl shadow-lg">
-      <h2 class="text-2xl font-bold text-blue-900 mb-3 flex items-center gap-2">
-        <img src="https://img.icons8.com/ios/32/000000/artificial-intelligence.png" class="w-6 h-6"> AI Legal Assistant
-      </h2>
-      <textarea id="questionInput" rows="2" placeholder="Type your legal question..." class="w-full border rounded-2xl p-3 focus:ring-2 focus:ring-blue-800 mb-3"></textarea>
-      <button onclick="generateAnswer()" class="bg-blue-900 text-white px-6 py-2 rounded-2xl hover:bg-blue-800 font-semibold transition">Generate Answer</button>
-      <div id="answerContainer" class="mt-4 bg-white p-4 rounded-2xl shadow hidden">
-        <p id="answerText" class="text-gray-700 text-sm"></p>
-        <div class="mt-2">
-          <a href="cases.html" class="text-blue-900 font-semibold hover:underline">View Related Cases →</a>
-          <a href="legislation.html" class="text-blue-900 font-semibold hover:underline ml-4">View Related Legislation →</a>
-        </div>
+<!-- ================= FAQ (Accordion) ================= -->
+<section class="max-w-5xl mx-auto px-6 py-20">
+  <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+  <div class="space-y-4">
+    <div class="faq-item border rounded-lg overflow-hidden">
+      <button class="faq-btn w-full text-left px-4 py-3 font-semibold flex justify-between items-center bg-gray-100 hover:bg-gray-200">
+        How do I access full case judgments?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-content px-4 py-3 hidden text-gray-600">
+        Click “View PDF” to preview or download the document instantly.
       </div>
-    </section>
-
+    </div>
+    <div class="faq-item border rounded-lg overflow-hidden">
+      <button class="faq-btn w-full text-left px-4 py-3 font-semibold flex justify-between items-center bg-gray-100 hover:bg-gray-200">
+        Is LegalAI updated regularly?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-content px-4 py-3 hidden text-gray-600">
+        Yes. New judgments, legislation and gazettes are uploaded continuously.
+      </div>
+    </div>
+    <div class="faq-item border rounded-lg overflow-hidden">
+      <button class="faq-btn w-full text-left px-4 py-3 font-semibold flex justify-between items-center bg-gray-100 hover:bg-gray-200">
+        Can I use AI for legal research?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-content px-4 py-3 hidden text-gray-600">
+        Yes. Our AI Research section provides contextual search and summaries.
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- FAQ Accordion -->
-<section class="w-full mx-auto md:w-1/2 mx-auto px-6 py-12">
-  <h2 class="text-2xl font-bold text-blue-900 mb-6 text-center">Frequently Asked Questions</h2>
-  <div class="space-y-4" id="faqContainer">
-    <!-- FAQ items injected by JS -->
-  </div>
-</section>
+<!-- ================= NEWSLETTER ================= -->
+<section class="bg-blue-900 text-white py-20">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-6">Stay Updated</h2>
+    <p class="mb-8 text-blue-100">Subscribe to receive updates on new case law and legislation.</p>
 
-<!-- Newsletter Signup -->
-<section class="max-w-7xl mx-auto px-6 py-12 bg-gradient-to-r from-blue-900 to-blue-700 rounded-3xl text-white">
-  <div class="text-center max-w-2xl mx-auto">
-    <h2 class="text-2xl md:text-3xl font-bold mb-3">Stay Updated with LegalAI</h2>
-    <p class="mb-6 text-blue-100">Subscribe to our newsletter for the latest judgments, legislation updates, and AI legal insights in Malawi.</p>
-    
-    <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 justify-center">
-      <input type="email" id="newsletterEmail" placeholder="Enter your email" required
-        class="flex-1 px-4 py-3 rounded-xl border border-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-white">
-      <button type="submit" class="bg-white text-blue-900 px-6 py-3 rounded-xl font-semibold hover:bg-gray-100 transition">
+    <form class="flex flex-col md:flex-row gap-4 justify-center">
+      <input type="email" placeholder="Enter your email"
+        class="px-4 py-3 rounded-lg text-gray-800 w-full md:w-96">
+      <button class="bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold">
         Subscribe
       </button>
     </form>
-    
-    <p id="newsletterMessage" class="mt-4 text-sm text-white/80 hidden"></p>
+
+    <div class="grid md:grid-cols-3 gap-8 mt-12 text-blue-200 text-sm">
+      <div>
+        <h4 class="font-semibold text-white mb-2">Fast Updates</h4>
+        <p>Be the first to know about new rulings.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">AI Insights</h4>
+        <p>Receive summaries and research highlights.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-2">Professional Alerts</h4>
+        <p>Custom notifications for your legal field.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<script>
-// Simple newsletter handler for demo
-document.getElementById("newsletterForm").addEventListener("submit", function(e){
-  e.preventDefault();
-  const email = document.getElementById("newsletterEmail").value.trim();
-  const msg = document.getElementById("newsletterMessage");
-  if(email){
-    msg.textContent = `Thank you for subscribing, ${email}!`;
-    msg.classList.remove("hidden");
-    document.getElementById("newsletterEmail").value = "";
-  }
-});
-</script>
-
-
-
-<script>
-// Sample FAQ data
-const faqs = [
-  {question: "How do I access a case PDF?", answer: "Simply click on the case title or the 'View PDF' button to preview the PDF in-browser. You can also download it directly."},
-  {question: "Can I bookmark cases or legislation?", answer: "Yes! Click the 'Bookmark' button next to any case or legislation to save it to your account."},
-  {question: "How accurate is the AI Legal Assistant?", answer: "The AI provides summaries based on available legislation and case law. It is a guide and should not replace professional legal advice."},
-  {question: "How can I filter the legal library?", answer: "Use the filters on the left panel to search by type, date, keywords, or tags. The list updates in real-time."},
-];
-
-// Render FAQ
-const faqContainer = document.getElementById("faqContainer");
-
-faqs.forEach((faq, index) => {
-  const item = document.createElement("div");
-  item.className = "bg-white p-4 rounded-2xl shadow cursor-pointer w-full";
-  item.innerHTML = `
-    <div class="flex justify-between items-center" onclick="toggleFAQ(${index})">
-      <h3 class="font-semibold text-blue-900">${faq.question}</h3>
-      <span id="faqIcon${index}" class="text-xl transition-transform">+</span>
-    </div>
-    <p id="faqAnswer${index}" class="mt-2 text-gray-700 text-sm hidden">${faq.answer}</p>
-  `;
-  faqContainer.appendChild(item);
-});
-
-// Toggle FAQ answers
-function toggleFAQ(index){
-  const answer = document.getElementById(`faqAnswer${index}`);
-  const icon = document.getElementById(`faqIcon${index}`);
-  const isHidden = answer.classList.contains("hidden");
-  
-  // Hide all other answers
-  faqs.forEach((_, i)=>{
-    if(i!==index){
-      document.getElementById(`faqAnswer${i}`).classList.add("hidden");
-      document.getElementById(`faqIcon${i}`).textContent = "+";
-    }
-  });
-
-  // Toggle current
-  if(isHidden){
-    answer.classList.remove("hidden");
-    icon.textContent = "−";
-  } else {
-    answer.classList.add("hidden");
-    icon.textContent = "+";
-  }
-}
-</script>
-
-<!-- Footer -->
-<footer class="bg-gray-900 text-white mt-16">
-  <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-6">
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-950 text-gray-400 py-16">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12 text-sm">
     <div>
-      <h4 class="font-bold mb-2 text-lg">LegalAI</h4>
-      <p class="text-gray-400 text-sm">Malawi legal library with AI summaries, PDF previews, and bookmarks.</p>
+      <h3 class="text-white font-semibold mb-4">LegalAI</h3>
+      <p>Professional Legal Intelligence Platform delivering trusted legal resources.</p>
     </div>
     <div>
-      <h4 class="font-bold mb-2 text-lg">Quick Links</h4>
-      <ul class="text-gray-400 text-sm space-y-1">
-        <li><a href="legislation.html" class="hover:text-white">Legislation</a></li>
-        <li><a href="cases.html" class="hover:text-white">Case Law</a></li>
-        <li><a href="ai-search.html" class="hover:text-white">AI Research</a></li>
+      <h4 class="text-white font-semibold mb-4">Platform</h4>
+      <ul class="space-y-2">
+        <li><a href="#">Library</a></li>
+        <li><a href="#">AI Research</a></li>
+        <li><a href="#">Reports</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="font-bold mb-2 text-lg">Courts</h4>
-      <ul class="text-gray-400 text-sm space-y-1">
-        <li>Supreme Court of Appeal</li>
-        <li>High Court</li>
-        <li>Lower Courts</li>
-        <li>Traditional Courts</li>
+      <h4 class="text-white font-semibold mb-4">Support</h4>
+      <ul class="space-y-2">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
       </ul>
     </div>
     <div>
-      <h4 class="font-bold mb-2 text-lg">Contact</h4>
-      <p class="text-gray-400 text-sm">Email: support@legalai.mw</p>
-      <p class="text-gray-400 text-sm">Phone: +265 1 234 567</p>
-      <p class="text-gray-400 text-sm">Lilongwe, Malawi</p>
+      <h4 class="text-white font-semibold mb-4">Contact</h4>
+      <p>Email: support@legalai.com</p>
+      <p>Phone: +265 123 456 789</p>
     </div>
   </div>
-  
-  <div class="bg-gray-800 text-gray-500 text-center py-4 text-sm">
-    &copy; 2026 LegalAI. All rights reserved.
+
+  <div class="text-center text-gray-600 mt-12 text-xs">
+    © 2026 LegalAI. All rights reserved.
   </div>
 </footer>
 
 <script>
-// Sample Data
-const data = [
-  { type:"judgment", title:"Oscar Asima Taulo & Hillary Chilomba v Office of Ombudsman", date:"2026-02-16" },
-  { type:"judgment", title:"Major Blessings Kakhuta Banda v Chief Secretary", date:"2026-02-12" },
-  { type:"judgment", title:"Prima Fuels Limited v Total Malawi Limited", date:"2026-01-29" },
-  { type:"legislation", title:"Presidential, Parliamentary & Local Govt Elections Act, 2023", date:"2025-09-05" },
-  { type:"legislation", title:"Mental Health Act, 2025", date:"2025-09-05" },
-  { type:"gazette", title:"Malawi Government Gazette No. 49", date:"2025-10-03" },
-  { type:"gazette", title:"Malawi Government Gazette No. 46", date:"2025-09-24" },
-];
-
-// Render list based on filters
-function renderList(){
-  const search = document.getElementById("searchInput").value.toLowerCase();
-  const type = document.getElementById("typeFilter").value;
-  const date = document.getElementById("dateFilter").value;
-
-  const filtered = data.filter(item=>{
-    const matchSearch = item.title.toLowerCase().includes(search);
-    const matchType = type==="all" || item.type===type;
-    const matchDate = !date || item.date===date;
-    return matchSearch && matchType && matchDate;
-  });
-
-  const container = document.getElementById("listContainer");
-  container.innerHTML = "";
-  if(filtered.length===0){
-    container.innerHTML="<li class='text-gray-500'>No results found.</li>";
-    return;
+  // MOBILE MENU
+  function toggleMobileMenu() {
+    document.getElementById("mobileMenu").classList.toggle("hidden");
   }
 
-  filtered.forEach(item=>{
-    const li = document.createElement("li");
-    li.className="px-4 py-2 rounded-lg hover:bg-blue-50 flex justify-between items-center text-sm md:text-base cursor-pointer";
-    li.innerHTML=`<span class="font-medium">${item.title}</span><span class="text-gray-500 text-xs md:text-sm">${item.date}</span>`;
-    container.appendChild(li);
+  // INFINITE MULTI-SPEED CAROUSEL
+  const up = document.getElementById("carouselUp");
+  const down = document.getElementById("carouselDown");
+  up.innerHTML += up.innerHTML;
+  down.innerHTML += down.innerHTML;
+  let upOffset = 0;
+  let downOffset = 0;
+  function animate() {
+    upOffset += 0.5;
+    downOffset += 0.3;
+    if (upOffset >= up.scrollHeight / 2) upOffset = 0;
+    if (downOffset >= down.scrollHeight / 2) downOffset = 0;
+    up.style.transform = `translateY(-${upOffset}px)`;
+    down.style.transform = `translateY(-${down.scrollHeight/2 - downOffset}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // FAQ Accordion
+  const faqButtons = document.querySelectorAll(".faq-btn");
+  faqButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector(".faq-icon");
+      content.classList.toggle("hidden");
+      icon.textContent = content.classList.contains("hidden") ? "+" : "−";
+    });
   });
-}
-
-// Filter events
-document.getElementById("searchInput").addEventListener("input", renderList);
-document.getElementById("typeFilter").addEventListener("change", renderList);
-document.getElementById("dateFilter").addEventListener("change", renderList);
-
-renderList();
-
-// AI Legal Assistant
-function generateAnswer(){
-  const question = document.getElementById("questionInput").value.trim();
-  if(!question){alert("Type a question"); return;}
-  document.getElementById("answerText").textContent = `[AI Summary placeholder] Key cases and legislation related to "${question}"...`;
-  document.getElementById("answerContainer").classList.remove("hidden");
-}
 </script>
 
 </body>
